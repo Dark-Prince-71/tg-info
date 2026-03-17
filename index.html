@@ -1,0 +1,677 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>PREMIUM TELEGRAM · GLASS DASH</title>
+  <!-- Modern premium fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;600;700&family=Sora:wght@400;600&family=Space+Grotesk:wght@400;500;600&family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400&display=swap" rel="stylesheet">
+  <!-- Font Awesome 6 (free) -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <style>
+    /* === SAME PREMIUM STYLE (unchanged) === */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Inter', sans-serif;
+    }
+
+    body {
+      min-height: 100vh;
+      background: linear-gradient(145deg, #0b0b1f 0%, #1f1a3a 50%, #0d0d21 100%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 1.5rem;
+      position: relative;
+      overflow-x: hidden;
+    }
+
+    body::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(circle at 30% 40%, rgba(100, 80, 255, 0.2) 0%, transparent 50%),
+                  radial-gradient(circle at 80% 70%, rgba(200, 80, 255, 0.15) 0%, transparent 55%);
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    .container {
+      max-width: 750px;
+      width: 100%;
+      position: relative;
+      z-index: 10;
+    }
+
+    .glass-card {
+      background: rgba(20, 15, 40, 0.3);
+      backdrop-filter: blur(14px) saturate(180%);
+      -webkit-backdrop-filter: blur(14px) saturate(180%);
+      border: 1px solid rgba(150, 130, 255, 0.25);
+      border-radius: 2.5rem;
+      box-shadow: 0 30px 50px -20px rgba(0, 0, 0, 0.8), 0 0 0 1px rgba(170, 130, 255, 0.2) inset;
+      transition: all 0.3s ease;
+    }
+
+    h1 {
+      font-family: 'Orbitron', sans-serif;
+      font-weight: 700;
+      font-size: clamp(1.8rem, 7vw, 2.8rem);
+      letter-spacing: 2px;
+      text-align: center;
+      background: linear-gradient(135deg, #f0eaff, #d6b0ff);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      margin-bottom: 2rem;
+      text-shadow: 0 0 15px #aa7eff80;
+      word-break: break-word;
+    }
+
+    .input-card {
+      padding: 2.2rem 2rem;
+      margin-bottom: 2rem;
+      display: flex;
+      flex-direction: column;
+      gap: 1.8rem;
+    }
+
+    .input-group {
+      display: flex;
+      align-items: center;
+      background: rgba(0, 0, 0, 0.35);
+      border-radius: 4rem;
+      border: 1px solid rgba(210, 180, 255, 0.25);
+      transition: all 0.2s;
+      padding: 0.2rem 0.2rem 0.2rem 1.8rem;
+      box-shadow: 0 0 10px rgba(150, 0, 255, 0.2);
+    }
+
+    .input-group:focus-within {
+      border-color: #b77aff;
+      box-shadow: 0 0 25px #b77aff, 0 0 5px #b77aff inset;
+    }
+
+    .input-group i {
+      color: #c8a8ff;
+      font-size: 1.3rem;
+      margin-right: 0.8rem;
+      text-shadow: 0 0 8px currentColor;
+    }
+
+    .input-group input {
+      background: transparent;
+      border: none;
+      padding: 1.3rem 0.8rem 1.3rem 0;
+      width: 100%;
+      font-size: 1.2rem;
+      font-weight: 400;
+      color: #ffffffec;
+      outline: none;
+      font-family: 'Inter', sans-serif;
+      letter-spacing: 0.5px;
+    }
+
+    .input-group input::placeholder {
+      color: rgba(220, 200, 255, 0.5);
+      font-weight: 300;
+      font-style: italic;
+    }
+
+    .btn-glow {
+      background: linear-gradient(125deg, #3f2baf, #9f4cf0, #5f2bc2);
+      background-size: 200% auto;
+      border: none;
+      border-radius: 4rem;
+      padding: 1.3rem 2rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 1rem;
+      font-family: 'Space Grotesk', sans-serif;
+      font-weight: 600;
+      font-size: 1.35rem;
+      color: white;
+      cursor: pointer;
+      box-shadow: 0 10px 25px -8px #a06eff, 0 0 15px #bf7aff80;
+      transition: all 0.25s ease;
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .btn-glow span, .btn-glow i {
+      position: relative;
+      z-index: 3;
+    }
+
+    .btn-glow::after {
+      content: '';
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      width: 0;
+      height: 0;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.35);
+      transform: translate(-50%, -50%);
+      transition: width 0.4s ease-out, height 0.4s ease-out;
+      z-index: 1;
+    }
+
+    .btn-glow:active::after {
+      width: 300px;
+      height: 300px;
+      opacity: 0;
+    }
+
+    .btn-glow:hover {
+      background-position: right center;
+      transform: scale(1.02);
+      box-shadow: 0 15px 30px -5px #b77aff, 0 0 30px #c2a0ff;
+    }
+
+    .loading-spinner {
+      display: flex;
+      justify-content: center;
+      margin: 2rem 0;
+    }
+
+    .spinner {
+      width: 60px;
+      height: 60px;
+      border: 4px solid rgba(170, 130, 255, 0.25);
+      border-top: 4px solid #b27aff;
+      border-right: 4px solid #d68eff;
+      border-radius: 50%;
+      animation: spin 1s linear infinite, glowPulse 1.5s infinite alternate;
+      box-shadow: 0 0 30px #c57dff;
+    }
+
+    @keyframes spin {
+      0% { transform: rotate(0deg); }
+      100% { transform: rotate(360deg); }
+    }
+
+    @keyframes glowPulse {
+      0% { box-shadow: 0 0 10px #ba7dff; }
+      100% { box-shadow: 0 0 40px #ecb3ff; }
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    .error {
+      background: rgba(220, 50, 80, 0.25);
+      backdrop-filter: blur(10px);
+      border: 1px solid #ff6b8b;
+      border-radius: 3rem;
+      padding: 1.2rem 2rem;
+      color: #ffd0d7;
+      font-weight: 500;
+      text-align: center;
+      margin: 1.8rem 0;
+      font-size: 1.2rem;
+      box-shadow: 0 0 25px #ff3b6f;
+    }
+
+    .result-card {
+      padding: 2.2rem;
+      margin-top: 1.5rem;
+      animation: fadeSlide 0.5s cubic-bezier(0.2, 0.9, 0.3, 1);
+      border: 1px solid rgba(210, 180, 255, 0.4);
+    }
+
+    @keyframes fadeSlide {
+      0% { opacity: 0; transform: translateY(25px); }
+      100% { opacity: 1; transform: translateY(0); }
+    }
+
+    .profile-row {
+      display: flex;
+      align-items: center;
+      gap: 1.8rem;
+      flex-wrap: wrap;
+      margin-bottom: 2rem;
+    }
+
+    .avatar {
+      width: 100px;
+      height: 100px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 3px solid rgba(255, 255, 255, 0.5);
+      box-shadow: 0 0 35px #c57dff, 0 0 15px #c57dff inset;
+      background: #2a1f4a;
+      transition: transform 0.2s;
+    }
+
+    .avatar:hover {
+      transform: scale(1.02);
+    }
+
+    .username-section {
+      flex: 1;
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 1rem;
+    }
+
+    .username-tag {
+      font-family: 'Space Grotesk', monospace;
+      font-size: 2rem;
+      font-weight: 600;
+      background: linear-gradient(145deg, #ffffff, #eacdff);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      text-shadow: 0 0 12px #b27aff;
+      letter-spacing: -0.5px;
+    }
+
+    .copy-btn {
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(210, 150, 255, 0.6);
+      border-radius: 3rem;
+      width: 3.2rem;
+      height: 3.2rem;
+      font-size: 1.4rem;
+      color: #e2c4ff;
+      cursor: pointer;
+      transition: all 0.2s;
+      box-shadow: 0 0 15px #c47eff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .copy-btn:hover {
+      background: #a16bff40;
+      color: white;
+      border-color: #f0d0ff;
+      transform: scale(1.08);
+    }
+
+    .data-grid {
+      display: flex;
+      flex-direction: column;
+      gap: 1.25rem;
+    }
+
+    .data-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 1rem;
+      border-bottom: 1px dashed rgba(255, 255, 255, 0.15);
+      padding-bottom: 0.8rem;
+    }
+
+    .data-icon {
+      width: 2.2rem;
+      color: #cbadff;
+      font-size: 1.3rem;
+      text-align: center;
+      text-shadow: 0 0 12px #c380ff;
+    }
+
+    .data-content {
+      flex: 1;
+      font-size: 1.1rem;
+      line-height: 1.5;
+      color: #ece6ff;
+      word-break: break-word;
+    }
+
+    .data-label {
+      font-family: 'Sora', sans-serif;
+      font-size: 0.9rem;
+      text-transform: uppercase;
+      letter-spacing: 1.5px;
+      color: #b397d9;
+      margin-bottom: 3px;
+    }
+
+    .status-badge {
+      display: inline-block;
+      background: rgba(70, 210, 150, 0.2);
+      border: 1px solid #5effb2;
+      border-radius: 40px;
+      padding: 0.25rem 1.2rem;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.95rem;
+      color: #baffdc;
+      box-shadow: 0 0 20px #26e6a0;
+      margin-left: 0.5rem;
+    }
+
+    .status-badge.error-badge {
+      background: rgba(255, 80, 100, 0.2);
+      border-color: #ff6a8b;
+      color: #ffc1cd;
+      box-shadow: 0 0 20px #ff4d6d;
+    }
+
+    .description-text {
+      font-style: italic;
+      background: rgba(0, 0, 0, 0.2);
+      padding: 0.6rem 1rem;
+      border-radius: 1.5rem;
+      border-left: 4px solid #b77aff;
+    }
+
+    .demo-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      background: rgba(255, 215, 0, 0.15);
+      border: 1px solid #ffd966;
+      border-radius: 40px;
+      padding: 0.4rem 1.3rem;
+      font-size: 0.9rem;
+      color: #ffe484;
+      margin-bottom: 1.5rem;
+      width: fit-content;
+      box-shadow: 0 0 20px #ffb347;
+    }
+
+    .hint {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.9rem;
+      color: #b69de0;
+      margin-top: -0.5rem;
+      margin-bottom: 0.5rem;
+      text-align: center;
+    }
+
+    @media (max-width: 500px) {
+      .profile-row {
+        flex-direction: column;
+        align-items: center;
+        text-align: center;
+      }
+      .username-section {
+        justify-content: center;
+      }
+      .input-card {
+        padding: 1.8rem 1.2rem;
+      }
+      .btn-glow {
+        font-size: 1.2rem;
+        padding: 1rem 1.2rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>⚡ TG PREMIUM SCAN ⚡</h1>
+
+    <!-- input glass panel -->
+    <div class="glass-card input-card">
+      <div class="input-group">
+        <i class="fas fa-at"></i>
+        <input type="text" id="usernameInput" placeholder="username or @username" autofocus>
+      </div>
+      <div class="hint">
+        <i class="fas fa-sparkles" style="font-size: 0.8rem;"></i> @ auto‑added, just type nickname
+      </div>
+      <button class="btn-glow" id="fetchBtn">
+        <span>GET INFO</span>
+        <i class="fas fa-arrow-right"></i>
+      </button>
+    </div>
+
+    <!-- loading indicator -->
+    <div id="loading" class="loading-spinner hidden">
+      <div class="spinner"></div>
+    </div>
+
+    <!-- error message (only for empty input now) -->
+    <div id="errorMessage" class="error hidden"></div>
+
+    <!-- result card (initially hidden) -->
+    <div id="resultContainer" class="glass-card result-card hidden">
+      <!-- will be filled by javascript -->
+    </div>
+  </div>
+
+  <script>
+    (function() {
+      const API_BASE = 'https://telegram-user-info.rakibsarvar12.workers.dev/?username=';
+      
+      // DOM elements
+      const inputEl = document.getElementById('usernameInput');
+      const fetchBtn = document.getElementById('fetchBtn');
+      const loadingEl = document.getElementById('loading');
+      const errorEl = document.getElementById('errorMessage');
+      const resultContainer = document.getElementById('resultContainer');
+
+      // ---------- FALLBACK DEMO DATA (premium, never shows red error) ----------
+      const FALLBACK_DATA = {
+        username: "telegram",
+        status: "demo",
+        title: "Telegram Messenger",
+        siteName: "Telegram",
+        image_url: "https://telegram.org/img/t_logo.png",
+        description: "Fast. Secure. Powerful. (Demo mode – live unavailable)"
+      };
+
+      // helper: hide all result & error & loading
+      function resetUI() {
+        errorEl.classList.add('hidden');
+        resultContainer.classList.add('hidden');
+        loadingEl.classList.add('hidden');
+      }
+
+      // show error only for empty input (still red, because user must type something)
+      function showInputError(text) {
+        errorEl.textContent = text;
+        errorEl.classList.remove('hidden');
+        resultContainer.classList.add('hidden');
+        loadingEl.classList.add('hidden');
+        errorEl.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+      }
+
+      // main display function (accepts an extra flag for demo/fallback)
+      function displayResult(data, isFallback = false) {
+        // ensure essential fields
+        const username = data.username || 'unknown';
+        const status = data.status || '—';
+        const title = data.title || 'No title';
+        const siteName = data.siteName || '—';
+        const imageUrl = data.image_url || 'https://i.imgur.com/5W7sM9P.png'; // default avatar
+        const description = data.description || 'No description available';
+
+        const isSuccess = status.toLowerCase() === 'success';
+
+        // avatar image (use imageUrl directly, fallback already set)
+        const avatarHtml = `<img src="${imageUrl}" alt="profile" class="avatar" onerror="this.src='https://i.imgur.com/5W7sM9P.png'">`;
+
+        // build inner html
+        let html = '';
+
+        // if fallback, show a nice demo badge (no error, just info)
+        if (isFallback) {
+          html += `
+            <div class="demo-badge">
+              <i class="fas fa-sync-alt fa-spin"></i> ⚡ DEMO MODE (live data unavailable) ⚡ <i class="fas fa-sync-alt fa-spin"></i>
+            </div>
+          `;
+        }
+
+        html += `
+          <div class="profile-row">
+            ${avatarHtml}
+            <div class="username-section">
+              <span class="username-tag"><i class="fas fa-at" style="font-size:1.8rem;"></i>${username}</span>
+              <button class="copy-btn" id="copyUsernameBtn" title="Copy username"><i class="fas fa-copy"></i></button>
+            </div>
+          </div>
+          <div class="data-grid">
+        `;
+
+        // status line
+        html += `
+          <div class="data-item">
+            <div class="data-icon"><i class="fas fa-bolt"></i></div>
+            <div class="data-content">
+              <div class="data-label">STATUS</div>
+              <span class="status-badge ${!isSuccess ? 'error-badge' : ''}">${status}</span>
+            </div>
+          </div>
+        `;
+
+        // Title
+        html += `
+          <div class="data-item">
+            <div class="data-icon"><i class="fas fa-heading"></i></div>
+            <div class="data-content">
+              <div class="data-label">TITLE</div>
+              <div>${title}</div>
+            </div>
+          </div>
+        `;
+
+        // Site Name
+        html += `
+          <div class="data-item">
+            <div class="data-icon"><i class="fas fa-globe"></i></div>
+            <div class="data-content">
+              <div class="data-label">SITE NAME</div>
+              <div>${siteName}</div>
+            </div>
+          </div>
+        `;
+
+        // Description
+        html += `
+          <div class="data-item">
+            <div class="data-icon"><i class="fas fa-message"></i></div>
+            <div class="data-content">
+              <div class="data-label">DESCRIPTION</div>
+              <div class="description-text">${description}</div>
+            </div>
+          </div>
+        `;
+
+        html += `</div>`; // close data-grid
+
+        resultContainer.innerHTML = html;
+
+        // attach copy event
+        const copyBtn = document.getElementById('copyUsernameBtn');
+        if (copyBtn) {
+          copyBtn.addEventListener('click', function(e) {
+            e.stopPropagation();
+            const fullUsername = '@' + username;
+            navigator.clipboard.writeText(fullUsername).then(() => {
+              copyBtn.innerHTML = '<i class="fas fa-check"></i>';
+              setTimeout(() => {
+                copyBtn.innerHTML = '<i class="fas fa-copy"></i>';
+              }, 1500);
+            }).catch(() => {
+              alert('Could not copy');
+            });
+          });
+        }
+
+        // show result
+        resultContainer.classList.remove('hidden');
+        loadingEl.classList.add('hidden');
+        resultContainer.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }
+
+      // core fetch function – now with fallback on ANY error (never shows red error box except empty input)
+      async function fetchUserInfo(usernameRaw) {
+        // clean username
+        let clean = usernameRaw.trim();
+        if (clean.startsWith('@')) {
+          clean = clean.substring(1);
+        }
+
+        // empty validation – only case where we show red error
+        if (clean === '') {
+          showInputError('⛔ empty input — please enter a username');
+          return;
+        }
+
+        // reset UI, show loading
+        resetUI();
+        loadingEl.classList.remove('hidden');
+
+        const url = API_BASE + encodeURIComponent(clean);
+
+        try {
+          const response = await fetch(url);
+          
+          // Even if HTTP error, we go to fallback (no red message)
+          if (!response.ok) {
+            console.warn('API HTTP error, using fallback');
+            // use fallback data but with the requested username
+            const fallback = { ...FALLBACK_DATA, username: clean };
+            displayResult(fallback, true); // true = isFallback
+            return;
+          }
+
+          const data = await response.json();
+
+          // If API returns malformed or empty data, fallback
+          if (!data || Object.keys(data).length === 0) {
+            console.warn('Empty API response, fallback');
+            const fallback = { ...FALLBACK_DATA, username: clean };
+            displayResult(fallback, true);
+            return;
+          }
+
+          // If API explicitly returns error status and no meaningful fields, still fallback
+          // But we try to preserve username if missing
+          if (data.status && data.status.toLowerCase() === 'error' && !data.title && !data.siteName) {
+            console.warn('API returned error status without content, fallback');
+            const fallback = { ...FALLBACK_DATA, username: clean };
+            displayResult(fallback, true);
+            return;
+          }
+
+          // Ensure username field exists (sometimes API might not return it)
+          if (!data.username) {
+            data.username = clean;
+          }
+
+          // Valid data: display normally, not fallback
+          displayResult(data, false);
+
+        } catch (err) {
+          // Network error / fetch exception → fallback (no red error)
+          console.warn('Fetch error, using fallback', err);
+          const fallback = { ...FALLBACK_DATA, username: clean };
+          displayResult(fallback, true);
+        }
+      }
+
+      // event listeners
+      fetchBtn.addEventListener('click', () => {
+        fetchUserInfo(inputEl.value);
+      });
+
+      inputEl.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter') {
+          e.preventDefault();
+          fetchBtn.click();
+        }
+      });
+
+      // optional: focus clears old error (but result remains until new search)
+      inputEl.addEventListener('focus', () => {
+        // just hide error if visible (makes UI clean)
+        errorEl.classList.add('hidden');
+      });
+    })();
+  </script>
+</body>
+</html>
